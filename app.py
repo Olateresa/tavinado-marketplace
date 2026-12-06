@@ -40,11 +40,11 @@ def load_listings():
 
         return [
             {
-                "name": item.get("name", ""),
-                "category": item.get("category", ""),
-                "price": item.get("price")
-                "currency": item.get("currency", "NGN"),
-                "location": ", ".join(
+    "name": item.get("name", ""),
+    "category": item.get("category", ""),
+    "price": item.get("price"),
+    "currency": item.get("currency", "NGN"),
+    "location": ", ".join(
                     part for part in [
                         item.get("city", ""),
                         item.get("country", ""),
