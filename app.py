@@ -1,5 +1,6 @@
 
 import gradio as gr
+import os
 
 # Tavinado — One marketplace. Endless possibilities.
 
@@ -69,7 +70,7 @@ def show_listings(category, location, search):
     return "\n\n---\n\n".join(results)
 
 
-with gr.Blocks(theme=gr.themes.Soft()) as demo:
+with gr.Blocks() as demo:
     gr.Markdown(
         """
         # 🌍 Tavinado
@@ -128,4 +129,8 @@ with gr.Blocks(theme=gr.themes.Soft()) as demo:
 
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 7860)),
+    theme=gr.themes.Soft(),
+)
