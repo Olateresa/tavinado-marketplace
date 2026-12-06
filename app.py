@@ -84,8 +84,8 @@ LISTINGS = [
 
 
 def show_listings(category, location, search):
-    results = []
-current_listings = load_listings()
+    results = []    
+    current_listings = load_listings()    
 
     for item in current_listings:
         if category != "All Categories" and item["category"] != category:
