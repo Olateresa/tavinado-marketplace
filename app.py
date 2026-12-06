@@ -1,6 +1,7 @@
 
 import gradio as gr
 import os
+from supabase import create_client
 
 # Tavinado — One marketplace. Endless possibilities.
 
