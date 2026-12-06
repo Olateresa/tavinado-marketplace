@@ -15,7 +15,46 @@ CATEGORIES = [
     "Property & Rentals",
     "Jobs & Business Opportunities",
 ]
+SUPABASE_URL = os.environ.get("SUPABASE_URL")
+SUPABASE_KEY = os.environ.get("SUPABASE_PUBLISHABLE_KEY")
 
+supabase = None
+
+if SUPABASE_URL and SUPABASE_KEY:
+    supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
+
+
+def load_listings():
+    if supabase is None:
+        return LISTINGS
+
+    try:
+        response = (
+            supabase.table("products")
+            .select("*")
+            .eq("is_available", True)
+            .execute()
+        )
+
+        products = response.data or []
+
+        return [
+            {
+                "name": item.get("name", ""),
+                "category": item.get("category", ""),
+                "location": ", ".join(
+                    part for part in [
+                        item.get("city", ""),
+                        item.get("country", ""),
+                    ] if part
+                ),
+                "description": item.get("description", ""),
+            }
+            for item in products
+        ]
+    except Exception as error:
+        print(f"Supabase listing error: {error}")
+        return LISTINGS
 LISTINGS = [
     {
         "name": "Building Materials",
