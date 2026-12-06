@@ -97,11 +97,19 @@ def show_listings(category, location, search):
         text = " ".join(item.values()).lower()
         if search.strip() and search.strip().lower() not in text:
             continue
+        price = item.get("price")
+        currency = item.get("currency", "NGN")
+
+        if price is not None:
+            price_text = f"**Price:** {currency} {price:,.2f}  \n"
+        else:
+            price_text = "**Price:** Contact seller  \n"
 
         results.append(
             f"### {item['name']}\n"
             f"**Category:** {item['category']}  \n"
             f"**Location:** {item['location']}  \n"
+            f"{price_text}"
             f"{item['description']}"
         )
 
