@@ -120,8 +120,8 @@ def show_listings(category, location, search):
 
     return "\n\n---\n\n".join(results)
 
-    with gr.Blocks() as demo:
-      gr.HTML("""
+    with gr.Blocks() as demo:    
+        gr.HTML("""
     <div style="
         background: linear-gradient(135deg, #123D2B, #216044);
         padding: 28px 16px;
@@ -217,7 +217,7 @@ def show_listings(category, location, search):
 
 if __name__ == "__main__":
     demo.launch(
-    server_name="0.0.0.0",
-    server_port=int(os.environ.get("PORT", 7860)),
-    theme=gr.themes.Soft(),
-)
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860)),
+        theme=gr.themes.Soft(),
+    )
