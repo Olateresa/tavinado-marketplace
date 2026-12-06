@@ -120,7 +120,8 @@ def show_listings(category, location, search):
 
     return "\n\n---\n\n".join(results)
 
-    with gr.Blocks() as demo:
+    
+with gr.Blocks(theme=gr.themes.Soft()) as demo:
     gr.HTML("""
     <div style="
         background: linear-gradient(135deg, #123D2B, #216044);
@@ -165,8 +166,8 @@ def show_listings(category, location, search):
         </div>
     </div>
     """)
-       
-        with gr.Row():
+
+    with gr.Row():
         category = gr.Dropdown(
             choices=CATEGORIES,
             value="All Categories",
@@ -184,35 +185,32 @@ def show_listings(category, location, search):
 
     search = gr.Textbox(
         label="Search marketplace",
-        placeholder="Try building materials, agriculture, transport...",
+        placeholder="Search products, services, or equipment...",
     )
 
-    search_button = gr.Button("Find Listings", variant="primary")
+    search_button = gr.Button("Search", variant="primary")
     listings = gr.Markdown()
 
     search_button.click(
-        show_listings,
+        fn=show_listings,
         inputs=[category, location, search],
         outputs=listings,
     )
     category.change(
-        show_listings,
+        fn=show_listings,
         inputs=[category, location, search],
         outputs=listings,
     )
     location.change(
-        show_listings,
+        fn=show_listings,
         inputs=[category, location, search],
         outputs=listings,
     )
 
     gr.Markdown(
-        """
-        ---
-        **Tavinado** · Connecting buyers, sellers, and businesses.
-        *Initial demonstration listings only.*
-        """
+        "---\n**Tavinado** — One marketplace. Endless possibilities."
     )
+
 
 
 if __name__ == "__main__":
