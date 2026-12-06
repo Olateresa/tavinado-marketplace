@@ -120,15 +120,51 @@ def show_listings(category, location, search):
 
     return "\n\n---\n\n".join(results)
 
+    with gr.Blocks() as demo:
+        gr.HTML("""
+    <div style="
+        background: linear-gradient(135deg, #123D2B, #216044);
+        padding: 28px 16px;
+        border-radius: 20px;
+        text-align: center;
+        color: #F8F5E9;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 24px rgba(18, 61, 43, 0.18);
+    ">
+        <div style="
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #E4C779;
+            margin-bottom: 12px;
+        ">✦ YOUR WORLD OF OPPORTUNITIES ✦</div>
 
-with gr.Blocks() as demo:
-    gr.Markdown(
-        """
-        # 🌍 Tavinado
-        ### One marketplace. Endless possibilities.
-        Discover products, services, equipment, and business opportunities.
-        """
-    )
+        <div style="
+            font-family: Georgia, serif;
+            font-size: clamp(32px, 8vw, 52px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        ">
+            <span style="color: #E4C779;">T</span>AVINADO
+        </div>
+
+        <div style="
+            width: 90px;
+            height: 3px;
+            background: #E4C779;
+            margin: 14px auto;
+            border-radius: 10px;
+        "></div>
+
+        <div style="font-size: 13px; letter-spacing: 1px;">
+            ONE MARKETPLACE. ENDLESS POSSIBILITIES.
+        </div>
+
+        <div style="font-size: 13px; color: #D2E4D7; margin-top: 9px;">
+            Discover products, services, equipment and opportunities.
+        </div>
+    </div>
+    """)
 
     with gr.Row():
         category = gr.Dropdown(
