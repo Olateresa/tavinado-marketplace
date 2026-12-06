@@ -1,0 +1,131 @@
+
+import gradio as gr
+
+# Tavinado — One marketplace. Endless possibilities.
+
+CATEGORIES = [
+    "All Categories",
+    "Food & Agriculture",
+    "Everyday Goods",
+    "Construction & Equipment",
+    "Logistics & Transport",
+    "Skilled Services",
+    "Property & Rentals",
+    "Jobs & Business Opportunities",
+]
+
+LISTINGS = [
+    {
+        "name": "Building Materials",
+        "category": "Construction & Equipment",
+        "location": "Osogbo, Osun State",
+        "description": "Explore building materials and construction supplies.",
+    },
+    {
+        "name": "Agricultural Produce",
+        "category": "Food & Agriculture",
+        "location": "Ado-Ekiti, Ekiti State",
+        "description": "Discover farm produce and agricultural products.",
+    },
+    {
+        "name": "Equipment Hire",
+        "category": "Construction & Equipment",
+        "location": "Osogbo, Osun State",
+        "description": "Find equipment for your next project.",
+    },
+    {
+        "name": "Transport Services",
+        "category": "Logistics & Transport",
+        "location": "Osogbo, Osun State",
+        "description": "Explore local transport and delivery services.",
+    },
+]
+
+
+def show_listings(category, location, search):
+    results = []
+
+    for item in LISTINGS:
+        if category != "All Categories" and item["category"] != category:
+            continue
+
+        if location != "All Locations" and location not in item["location"]:
+            continue
+
+        text = " ".join(item.values()).lower()
+        if search.strip() and search.strip().lower() not in text:
+            continue
+
+        results.append(
+            f"### {item['name']}\n"
+            f"**Category:** {item['category']}  \n"
+            f"**Location:** {item['location']}  \n"
+            f"{item['description']}"
+        )
+
+    if not results:
+        return "No listings found. Try another search or filter."
+
+    return "\n\n---\n\n".join(results)
+
+
+with gr.Blocks(theme=gr.themes.Soft()) as demo:
+    gr.Markdown(
+        """
+        # 🌍 Tavinado
+        ### One marketplace. Endless possibilities.
+        Discover products, services, equipment, and business opportunities.
+        """
+    )
+
+    with gr.Row():
+        category = gr.Dropdown(
+            choices=CATEGORIES,
+            value="All Categories",
+            label="Choose a category",
+        )
+        location = gr.Dropdown(
+            choices=[
+                "All Locations",
+                "Osogbo",
+                "Ado-Ekiti",
+            ],
+            value="All Locations",
+            label="Choose a location",
+        )
+
+    search = gr.Textbox(
+        label="Search marketplace",
+        placeholder="Try building materials, agriculture, transport...",
+    )
+
+    search_button = gr.Button("Find Listings", variant="primary")
+    listings = gr.Markdown()
+
+    search_button.click(
+        show_listings,
+        inputs=[category, location, search],
+        outputs=listings,
+    )
+    category.change(
+        show_listings,
+        inputs=[category, location, search],
+        outputs=listings,
+    )
+    location.change(
+        show_listings,
+        inputs=[category, location, search],
+        outputs=listings,
+    )
+
+    gr.Markdown(
+        """
+        ---
+        **Tavinado** · Connecting buyers, sellers, and businesses.
+        *Initial demonstration listings only.*
+        """
+    )
+
+
+if __name__ == "__main__":
+    demo.launch()
